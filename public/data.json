@@ -1,0 +1,234 @@
+{
+  "HeroData": [
+    {
+      "imgSrc": "/images/banner/blogforgeCover.webp"
+    },
+    {
+      "imgSrc": "/images/banner/gleamerCover.webp"
+    },
+    {
+      "imgSrc": "/images/banner/learnaxisCover.webp"
+    },
+    {
+      "imgSrc": "/images/banner/studiovaCover.webp"
+    }
+  ],
+  "NavLinkData": [
+    {
+      "label": "Khóa Học",
+      "href": "/#project"
+    },
+    {
+      "label": "Giảng Viên",
+      "href": "/#expertise"
+    },
+    {
+      "label": "Học Phí",
+      "href": "/#pricing"
+    },
+    {
+      "label": "Danh Mục",
+      "href": "/#categories"
+    }
+  ],
+  "ProjectData": [
+    {
+      "coverImg": "/images/project/blogforge.webp",
+      "name": "Thiết kế Web cơ bản"
+    },
+    {
+      "coverImg": "/images/project/gleamer.webp",
+      "name": "Lập trình C++ Cơ Bản"
+    },
+    {
+      "coverImg": "/images/project/learnaxis.webp",
+      "name": "Cấu trúc dữ liệu & Giải thuật"
+    },
+    {
+      "coverImg": "/images/project/studiova.webp",
+      "name": "Thiết kế Web PHP & MySQL"
+    },
+    {
+      "coverImg": "/images/project/homely.webp",
+      "name": "Phòng Học Trực Tuyến"
+    },
+    {
+      "coverImg": "/images/project/awake.webp",
+      "name": "Kho Tài Liệu Miễn Phí"
+    },
+    {
+      "coverImg": "/images/project/endeavor.webp",
+      "name": "Khóa học html & css & javascript"
+    }
+  ],
+  "RecordData": [
+    {
+      "imgSrc": "/images/records/star.svg",
+      "digit": "Yêu Thích",
+      "desc": "Được bình chọn bởi các bạn học sinh & sinh viên"
+    },
+    {
+      "imgSrc": "/images/records/user.svg",
+      "digit": "1,000+ Học viên",
+      "desc": "Đã tin tưởng và tham gia lộ trình học tập tại NguyenIdia"
+    },
+    {
+      "imgSrc": "/images/records/cart.svg",
+      "digit": "100+ Đồ án",
+      "desc": "Nội dung chất lượng , bán sát thực tế và dễ hiểu"
+    },
+    {
+      "imgSrc": "/images/records/star.svg",
+      "digit": "Hỗ trợ 24/7",
+      "desc": "Cam kết hỗ trợ học viên cho đến khi làm việc"
+    }
+  ],
+  "ReviewData": [
+    {
+      "imgSrc": "/images/review/daniel.webp",
+      "name": "Đỗ Lan Anh",
+      "rating":5.0,
+      "desc": "Khóa học rất dễ hiểu ,mình đã tự tay làm được website sau hai tuần học tại NguyenIdia."
+    },
+    {
+      "imgSrc": "/images/review/sophia.webp",
+      "name": "Nguyễn Thị Bích Thủy",
+      "rating": 4.7,
+      "desc": "Giáo viên rất nhiệt tình và cho tôi cảm giác vô cùng an tâm khi học tại đây."
+    },
+    {
+      "imgSrc": "/images/review/marcus.webp",
+      "name": "Nguyễn Ngọc Thúy",
+      "rating": 4.95,
+      "desc": "Tôi thấy thầy Nguyên trong kháo học dạy vô cùng tốt đã vậy còn đẹp trai thì hết nước chấm rồi."
+    }
+  ],
+  "SpecializeData": [
+    {
+      "imgSrc": "/images/specialization/webdesign.svg",
+      "title": "Lập trình Web",
+      "desc": "Học cách xây dựng giao diện hiện đại với HTML,CSS và JavaScript."
+    },
+    {
+      "imgSrc": "/images/specialization/logodesign.svg",
+      "title": "Thiết kế Ui/UX",
+      "desc": "Sánh tạo giao diện ứng dụng đẹp mắt,thân thiết với người dùng."
+    },
+    {
+      "imgSrc": "/images/specialization/mobileapp.svg",
+      "title": "Lập Trình di động",
+      "desc": "Xây dựng ứng dụng trên android và ios bằng các công nghệ mới nhất."
+    },
+    {
+      "imgSrc": "/images/specialization/contentwrite.svg",
+      "title": "Kỹ Thuật và thuật toán",
+      "desc": "Rèn luyện tư duy logic và giải quyết các bài toán lập trình phức tạp."
+    },
+    {
+      "imgSrc": "/images/specialization/seooptimize.svg",
+      "title": "Cơ Sở Dữ Liệu",
+      "desc": "Quản lý và tối ưu hóa hệ thống dữ liệu SQL server theo chuẩn 3NF."
+    },
+    {
+      "imgSrc": "/images/specialization/digitalmarketing.svg",
+      "title": "Hỗ Trợ Việc Làm",
+      "desc": "Định hướng nghề nghiệp và kết nối học viên với các doanh nghiệp."
+    }
+  ],
+  "PlanData": [
+    {
+      "type": "Khóa học Free",
+      "price": {
+        "monthly": 0,
+        "yearly": 0
+      },
+      "desc": "Dành cho người mới bắt đầu làm quen với lập trình.",
+      "option": [
+        "Truy cập bài giảng cơ bản",
+        "Tài liệu PDF miễn phí",
+        "Hỗ trợ qua cộng đồng"
+      ]
+    },
+    {
+      "type": "Khóa học VIP",
+      "price": {
+        "monthly": 10000,
+        "yearly": 12000
+      },
+      "desc": "Lộ trình bài bản để trở thành Fullstack Developer.",
+      "option": [
+        "Toàn bộ video bài giảng chất lượng cao",
+        "Mentoring 1-1 cùng giảng viên",
+        "Cấp chứng chỉ sau khóa học",
+        "Truy cập kho dữ liệu án thực tế"
+      ]
+    }
+  ],
+  "CategoryData": [
+    {
+      "imgSrc": "/images/category/webdev.webp",
+      "title": "Lập Trình Web"
+    },
+    {
+      "imgSrc": "/images/category/logods.webp",
+      "title": "Thiết kế Đồ Họa"
+    },
+    {
+      "imgSrc": "/images/category/mobileapp.webp",
+      "title": "Ứng Dụng Di Động"
+    },
+    {
+      "imgSrc": "/images/category/contentwrite.webp",
+      "title": "Viết Nội Dung"
+    },
+    {
+      "imgSrc": "/images/category/digitalmarket.webp",
+      "title": "Marketing Online"
+    }
+  ],
+  "FooterLinkData": [
+    {
+      "section": "Thông Tin",
+      "links": [
+        {
+          "label": "Khóa Học",
+          "href": "/#project"
+        },
+        {
+          "label": "Giảng Viên",
+          "href": "/#expertise"
+        },
+        {
+          "label": "Bảng giá",
+          "href": "/#pricing"
+        },
+        {
+          "label": "Danh mục",
+          "href": "/#categories"
+        }
+      ]
+    },
+    {
+      "section": "Hỗ Trợ",
+      "links": [
+        {
+          "label": "Trung Tâm Trợ Giúp",
+          "href": "/"
+        },
+        {
+          "label": "Điều Khoản Dịch Vụ",
+          "href": "/"
+        },
+        {
+          "label": "Bản Quyền Nội Dung",
+          "href": "/"
+        },
+        {
+          "label": "Bảo Mật Thông Tin",
+          "href": "/"
+        }
+      ]
+    }
+  ]
+}
+
