@@ -1,186 +1,162 @@
-'use client'
-import React from 'react'
-import { useState, useEffect } from 'react'
+'use client';
 
-const ContactForm = () => {
-  const [formData, setFormData] = useState({
-    firstname: '',
-    lastname: '',
-    email: '',
-    phnumber: '',
-    Message: '',
-  })
-  const [showThanks, setShowThanks] = useState(false)
-  const [loader, setLoader] = useState(false)
-  const [isFormValid, setIsFormValid] = useState(false)
+import { useState } from 'react';
 
-  useEffect(() => {
-    const isValid = Object.values(formData).every(
-      (value) => value.trim() !== ''
-    )
-    setIsFormValid(isValid)
-  }, [formData])
-  const handleChange = (e: any) => {
-    const { name, value } = e.target
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value,
-    }))
-  }
-  const reset = () => {
-    formData.firstname = ''
-    formData.lastname = ''
-    formData.email = ''
-    formData.phnumber = ''
-    formData.Message = ''
-  }
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setLoader(true)
+export default function ContactForm() {
 
-    fetch('https://formsubmit.co/ajax/bhainirav772@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-type': 'application/json' },
-      body: JSON.stringify({
-        Name: formData.firstname,
-        LastName: formData.lastname,
-        Email: formData.email,
-        PhoneNo: formData.phnumber,
-        Message: formData.Message,
-      }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.success) {
-          setShowThanks(true)
-          reset()
+    const [formData, setFormData] = useState({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        message: '',
+    });
 
-          setTimeout(() => {
-            setShowThanks(false)
-          }, 5000)
+    const handleSubmit = async (e: React.FormEvent) => {
+
+        e.preventDefault();
+
+        try {
+
+            const res = await fetch('/api/auth', {
+
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+
+                body: JSON.stringify({
+                    ...formData,
+                    type: 'contact',
+                }),
+
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+
+                alert('Gửi liên hệ thành công!');
+
+                setFormData({
+                    firstName: '',
+                    lastName: '',
+                    email: '',
+                    phone: '',
+                    message: '',
+                });
+
+            } else {
+
+                alert(data.message || 'Có lỗi xảy ra');
+
+            }
+
+        } catch (error) {
+
+            alert('Lỗi server');
+
         }
+    };
 
-        reset()
-      })
-      .catch((error) => {
-        setLoader(false)
-        console.log(error.message)
-      })
-  }
-  return (
-    <section id='contact' className='scroll-mt-12'>
-      <div className='container'>
-        <div className='relative'>
-          <h2 className='mb-9 text-center'>Liên Hệ Với Chúng Tôi</h2>
-          <div className='relative border px-6 py-2 rounded-lg border-black/20 dark:border-white/20'>
-            <form
-              onSubmit={handleSubmit}
-              className='flex flex-wrap w-full m-auto justify-between'>
-              <div className='sm:flex gap-6 w-full'>
-                <div className='mx-0 my-2.5 flex-1'>
-                  <label
-                    htmlFor='fname'
-                    className='pb-3 inline-block text-base'>
-                    Tên
-                  </label>
-                  <input
-                    id='fname'
-                    type='text'
-                    name='firstname'
-                    value={formData.firstname}
-                    onChange={handleChange}
-                    placeholder='John'
-                    className='w-full text-base px-4 rounded-lg border-black/20 dark:border-white/20 py-2.5 border-solid border transition-all duration-500 focus:border-primary dark:focus:border-primary focus:outline-0'
-                  />
+    return (
+
+        <div className="max-w-4xl mx-auto p-8 bg-white shadow-lg rounded-lg mt-10 dark:border-gray-800 transition-colors duration-300">
+
+            <h2 className="text-3xl font-bold text-center mb-6 text-gray-800 dark:text-white">
+
+                Liên Hệ Với Chúng Tôi
+
+            </h2>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+
+                <div className="grid grid-cols-2 gap-4">
+
+                    <input
+                        type="text"
+                        placeholder="Tên"
+                        required
+                        value={formData.firstName}
+                        onChange={(e) =>
+                            setFormData({
+                                ...formData,
+                                firstName: e.target.value,
+                            })
+                        }
+                        className="w-full p-3 border rounded-md bg-white text-black dark:bg-gray-800 dark:text-white dark:border-gray-700 focus:ring-2 focus:ring-blue-500 outline-none"
+                    />
+
+                    <input
+                        type="text"
+                        placeholder="Họ"
+                        required
+                        value={formData.lastName}
+                        onChange={(e) =>
+                            setFormData({
+                                ...formData,
+                                lastName: e.target.value,
+                            })
+                        }
+                        className="w-full p-3 border rounded-md bg-white text-black dark:bg-gray-800 dark:text-white dark:border-gray-700 focus:ring-2 focus:ring-blue-500 outline-none"
+                    />
+
                 </div>
-                <div className='mx-0 my-2.5 flex-1'>
-                  <label
-                    htmlFor='lname'
-                    className='pb-3 inline-block text-base'>
-                    Họ
-                  </label>
-                  <input
-                    id='lname'
-                    type='text'
-                    name='lastname'
-                    value={formData.lastname}
-                    onChange={handleChange}
-                    placeholder='Doe'
-                    className='w-full text-base px-4 rounded-lg border-black/20 dark:border-white/20 py-2.5 border-solid border transition-all duration-500 focus:border-primary dark:focus:border-primary focus:outline-0'
-                  />
+
+                <div className="grid grid-cols-2 gap-4">
+
+                    <input
+                        type="email"
+                        placeholder="Email"
+                        required
+                        value={formData.email}
+                        onChange={(e) =>
+                            setFormData({
+                                ...formData,
+                                email: e.target.value,
+                            })
+                        }
+                        className="w-full p-3 border rounded-md bg-white text-black dark:bg-gray-800 dark:text-white dark:border-gray-700 focus:ring-2 focus:ring-blue-500 outline-none"
+                    />
+
+                    <input
+                        type="text"
+                        placeholder="Số điện thoại"
+                        value={formData.phone}
+                        onChange={(e) =>
+                            setFormData({
+                                ...formData,
+                                phone: e.target.value,
+                            })
+                        }
+                        className="w-full p-3 border rounded-md bg-white text-black dark:bg-gray-800 dark:text-white dark:border-gray-700 focus:ring-2 focus:ring-blue-500 outline-none"
+                    />
+
                 </div>
-              </div>
-              <div className='sm:flex gap-6 w-full'>
-                <div className='mx-0 my-2.5 flex-1'>
-                  <label
-                    htmlFor='email'
-                    className='pb-3 inline-block text-base'>
-                    Địa chỉ Email
-                  </label>
-                  <input
-                    id='email'
-                    type='email'
-                    name='email'
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder='john.doe@example.com'
-                    className='w-full text-base px-4 rounded-lg border-black/20 dark:border-white/20 py-2.5 border-solid border transition-all duration-500 focus:border-primary dark:focus:border-primary focus:outline-0'
-                  />
-                </div>
-                <div className='mx-0 my-2.5 flex-1'>
-                  <label
-                    htmlFor='Phnumber'
-                    className='pb-3 inline-block text-base'>
-                    Số điện thoại
-                  </label>
-                  <input
-                    id='Phnumber'
-                    type='tel'
-                    name='phnumber'
-                    placeholder='+1234567890'
-                    value={formData.phnumber}
-                    onChange={handleChange}
-                    className='w-full text-base px-4 py-2.5 rounded-lg border-black/20 dark:border-white/20 border-solid border transition-all duration-500 focus:border-primary dark:focus:border-primary focus:outline-0'
-                  />
-                </div>
-              </div>
-              <div className='w-full mx-0 my-2.5 flex-1'>
-                <label htmlFor='message' className='text-base inline-block'>
-                  Lời nhắn
-                </label>
+
                 <textarea
-                  id='message'
-                  name='Message'
-                  value={formData.Message}
-                  onChange={handleChange}
-                  className='w-full mt-2 px-5 py-3 rounded-lg border-black/20 dark:border-white/20 border-solid border transition-all duration-500 focus:border-primary dark:focus:border-primary focus:outline-0'
-                  placeholder='Anything else you wanna communicate'></textarea>
-              </div>
-              <div className='mx-0 my-2.5 w-full'>
-                <button
-                  type='submit'
-                  disabled={!isFormValid || loader}
-                  className={`border leading-none px-6 text-lg font-medium py-4 rounded-lg 
-                    ${
-                      !isFormValid || loader
-                        ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                        : 'bg-primary border-primary text-white hover:bg-transparent hover:text-primary cursor-pointer'
-                    }`}>
-                  Gửi đi
-                </button>
-              </div>
-            </form>
-          </div>
-          {showThanks && (
-            <div className='text-white bg-primary rounded-full px-4 text-lg mb-4.5 mt-1 absolute flex items-center gap-2'>
-              Cảm ơn bạn đã đăng ký ! Những lời góp ý của bạn chúng tôi sẽ thiếp thu.
-              <div className='w-3 h-3 rounded-full animate-spin border-2 border-solid border-white border-t-transparent'></div>
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
-  )
-}
+                    placeholder="Lời nhắn"
+                    required
+                    value={formData.message}
+                    onChange={(e) =>
+                        setFormData({
+                            ...formData,
+                            message: e.target.value,
+                        })
+                    }
+                    className="w-full p-3 border rounded-md h-32 bg-white text-black dark:bg-gray-800 dark:text-white dark:border-gray-700 focus:ring-2 focus:ring-blue-500 outline-none"
+                />
 
-export default ContactForm
+                <button
+                    type="submit"
+                    className="bg-blue-600 text-white px-6 py-3 rounded-md"
+                >
+                    Gửi đi
+                </button>
+
+            </form>
+
+        </div>
+    );
+}

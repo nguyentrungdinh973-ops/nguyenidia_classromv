@@ -1,3 +1,5 @@
+// Sửa thành đường dẫn tương đối giống các component bên dưới
+import AuthForm from './components/AuthForm';
 import ContactForm from './components/ContactForm'
 import Category from './components/Home/Category'
 import Hero from './components/Home/Hero'
@@ -18,6 +20,7 @@ export default function Home() {
       <Pricing />
       <Category />
       <ContactForm />
+      <AuthForm/>
     </main>
   )
 }
